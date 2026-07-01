@@ -27,3 +27,19 @@ function initialiserTabEmployes(): array {
 }
 
 
+
+function recupDepartement(array $employes): array {
+    $departement = [];
+    foreach ($employes as $employe) {
+        if (isset($employe['departement'])) {
+            $dept = $employe['departement'];
+            if (!in_array($dept, $departement, true)) {
+                $departement[] = $dept;
+            }
+        }
+    }
+    return $departement;
+}
+
+$employes = initialiserTabEmployes();
+$departement = recupDepartement($employes);
